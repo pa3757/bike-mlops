@@ -19,3 +19,10 @@
 ## 실행 환경
 - Google Colab, Python 3.13.18
 - pandas 2.2.3, scikit-learn 1.6.1
+
+## 모델 비교 (python -m src.train, params.yaml의 model.type만 변경)
+| model   |   rmse |   mae |     r2 |
+|:--------|-------:|------:|-------:|
+| dummy   | 117.3  | 96.92 | -0.021 |
+| linear  |  73.57 | 51.73 |  0.598 |
+| hgb     |  49.35 | 32.03 |  0.819 |
