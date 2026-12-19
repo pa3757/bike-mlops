@@ -15,3 +15,7 @@
 | dummy(mean) |  117.3 |  96.9 |
 | linear      |   73.6 |  51.7 |
 | hgb         |   49.4 |  32   |
+
+## 실행 환경
+- Google Colab, Python 3.13.18
+- pandas 2.2.3, scikit-learn 1.6.1
