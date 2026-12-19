@@ -1,0 +1,22 @@
+# 실험 설정 : 코드 대신 이 파일만 바꿔서 실험한다 (DVC가 params로 추적)
+# 읽는 법 : "키: 값" 한 줄이 설정 하나, 들여쓰기(공백 2칸)가 묶음, [a, b]는 목록, {}는 빈 묶음
+# 코드에서는 cfg["data"]["valid_days"] 처럼 묶음 이름 → 키 순서로 꺼낸다 (src/config.py가 읽음)
+data:
+  raw_path: data/raw/hour.csv   # 학습에 쓸 데이터 파일 (src/snapshot.py가 기간을 잘라 만든다)
+  valid_days: 61          # 마지막 61일(약 2개월)을 검증 구간으로 사용
+features:
+  # 범주형 : 숫자지만 크기에 의미가 없는 값 → 원-핫 인코딩
+  categorical: [season, mnth, hr, holiday, weekday, workingday, weathersit]
+  # 수치형 : 크기에 의미가 있는 값 → 표준화
+  numeric: [temp, atemp, hum, windspeed]
+target: cnt               # 정답(예측할 값) 컬럼 : 시간당 대여량
+model:
+  type: hgb               # dummy | linear | rf | hgb
+  params: {}              # 모델 하이퍼파라미터 (비우면 기본값, 3일차 Optuna가 찾은 값을 여기에 넣는다)
+seed: 42                  # 무작위성 고정용 숫자 → 같은 설정이면 같은 결과
+mlflow:
+  experiment: bike-demand        # 실험 기록을 묶는 이름 (3일차)
+  registered_model: bike-demand  # 모델 레지스트리에 등록할 이름 (4일차)
+quality_gate:             # 5일차 품질 게이트 기준
+  max_ratio_vs_baseline: 0.6   # RMSE가 평균 예측(Dummy)의 60% 이하여야 통과
+  min_gain_vs_champion: 0.02   # 챔피언보다 RMSE가 2% 이상 낮아야 교체

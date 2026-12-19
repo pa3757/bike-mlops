@@ -1,0 +1,27 @@
+# 이 프로젝트에 필요한 라이브러리와 정확한 버전 (== 로 고정 → 누가 언제 설치해도 같은 환경)
+# 설치 : pip install -r requirements.txt   (# 뒤는 설명이라 pip가 무시한다)
+
+# 데이터·모델 기본
+pandas==2.3.3          # 표 데이터 처리 (3.x는 evidently와 함께 import되지 않아 2.3.3 고정)
+numpy==2.5.5           # 숫자 배열 계산
+scikit-learn==1.9.1    # 모델·전처리·평가 지표
+joblib==1.6.0          # 학습한 모델을 파일로 저장·불러오기
+PyYAML==6.0.4          # params.yaml 읽기
+
+# MLOps 도구 (일차)
+mlflow==3.18.0         # 실험 기록·모델 레지스트리 (3·4일차)
+dvc==3.67.1            # 데이터·모델 버전 관리, 파이프라인 (4·5일차)
+optuna==5.1.0          # 하이퍼파라미터 자동 탐색 (3일차)
+pandera==0.36.0        # 데이터 검증 규칙 (5일차)
+evidently==0.7.23      # 드리프트 리포트 (9일차)
+
+# 서빙 (6일차)
+fastapi==0.165.2       # 예측 API 만들기
+uvicorn==0.56.0        # FastAPI를 실제로 띄우는 웹 서버
+httpx==0.29.0          # FastAPI TestClient가 내부에서 사용
+requests==2.34.2       # 다른 서버(API)에 요청 보내기
+
+# 도구
+tabulate==0.10.0       # DataFrame.to_markdown()이 내부에서 사용 (README 표)
+pytest==9.2.0          # 테스트 실행 (2일차)
+ruff==0.17.6           # 코드 스타일·오류 검사 (8일차 CI)
